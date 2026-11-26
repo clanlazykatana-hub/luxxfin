@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — /adminpaneloto</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f1115; color: #e2e8f0; max-width: 700px; margin: 36px auto; padding: 0 16px; }
+    .card { background: #161920; border: 1px solid #242934; border-radius: 12px; padding: 20px; }
+    input, button { padding: 10px; border-radius: 8px; border: 1px solid #242934; background: #1b202a; color: #fff; }
+    button { cursor: pointer; }
+    button.approve { background: #34d399; color: #09110e; border: none; font-weight: 700; }
+    button.reject { background: #f87171; color: #09110e; border: none; font-weight: 700; }
+    .row { border-bottom: 1px solid #242934; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #statusMsg { margin: 10px 0; font-size: 0.95rem; color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Admin Panel (/adminpaneloto)</h2>
+    <div style="display:flex; gap:8px; margin:12px 0;">
+      <input id="pass" type="password" placeholder="ADMIN_PASS" />
+      <button onclick="loadAll()">Load / Refresh</button>
+    </div>
+    <div id="statusMsg">ჩაწერე ADMIN_PASS და დააჭირე Load / Refresh-ს.</div>
+    <div id="list"></div>
+  </div>
+
+  <script>
+    async function loadAll() {
+      const msg = document.getElementById("statusMsg");
+      const list = document.getElementById("list");
+      const pass = document.getElementById("pass").value.trim();
+
+      msg.style.color = "#fbbf24";
+      msg.textContent = "იტვირთება...";
+
+      try {
+        const res = await fetch("/api/admin/requests", {
+          headers: { "x-admin-pass": pass }
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          msg.style.color = "#f87171";
+          msg.textContent = "შეცდომა: " + (data.error || "HTTP " + res.status);
+          list.innerHTML = "";
+          return;
+        }
+
+        const items = data.items || [];
+        if (items.length === 0) {
+          msg.style.color = "#34d399";
+          msg.textContent = "პაროლი სწორია! ჯერ 0 განაცხადია (გაგზავნე საიტიდან და ისევ დააჭირე Load / Refresh-ს).";
+          list.innerHTML = "";
+          return;
+        }
+
+        msg.style.color = "#34d399";
+        msg.textContent = "ჩაიტვირთა " + items.length + " განაცხადი.";
+        list.innerHTML = items
+          .map(
+            (item) => `
+            <div class="row">
+              <div>
+                <strong>${item.title}</strong> — <code>${item.code}</code><br/>
+                <small>${item.userEmail} | Status: <b>${item.status}</b></small>
+              </div>
+              ${
+                item.status === "PENDING"
+                  ? `<div style="display:flex; gap:6px;">
+                      <button class="approve" onclick="setStatus('${item.id}', 'APPROVED')">Approve</button>
+                      <button class="reject" onclick="setStatus('${item.id}', 'REJECTED')">Reject</button>
+                    </div>`
+                  : ""
+              }
+            </div>`
+          )
+          .join("");
+      } catch (err) {
+        msg.style.color = "#f87171";
+        msg.textContent = "კავშირის შეცდომა: " + err.message;
+      }
+    }
+
+    async function setStatus(id, status) {
+      const pass = document.getElementById("pass").value.trim();
+      await fetch(`/api/admin/requests/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-pass": pass
+        },
+        body: JSON.stringify({ status })
+      });
+      loadAll();
+    }
+  </script>
+</body>
+</html>

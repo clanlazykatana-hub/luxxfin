@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxFin — Minimalist Capital Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #161920;
+      --card-alt: #1b202a;
+      --border: #242934;
+      --text: #e2e8f0;
+      --muted: #8b95a5;
+      --accent: #34d399;
+      --accent-dim: rgba(52, 211, 153, 0.12);
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      padding: 10px 12px;
+      transition: all 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: #3b4456;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #09110e;
+      border: none;
+      font-weight: 600;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: #4ade80;
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .auth-wrap {
+      max-width: 420px;
+      margin: 64px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 9px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auth-tab.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 16px 56px;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-weight: 500;
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .value.accent {
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .signal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(139, 149, 165, 0.14);
+      color: var(--muted);
+    }
+
+    .status-pill.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .locked-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      color: #fca5a5;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .addr-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .addr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .addr-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      word-break: break-all;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .copy-btn {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      background: var(--card);
+      color: var(--accent);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .ref-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ref-box input {
+      flex: 1;
+      font-family: monospace;
+      color: var(--accent);
+    }
+
+    .req-card {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="goHome()">
+      <span class="brand-dot"></span>
+      <span>LUXFIN</span>
+    </div>
+    <div class="header-right" id="headerSession">
+      <span class="user-pill hidden" id="userEmailPill"></span>
+      <button class="ghost hidden" id="logoutBtn" onclick="logout()">Log out</button>
+    </div>
+  </header>
+
+  <!-- AUTH SCREEN -->
+  <section id="authSection" class="auth-wrap">
+    <div class="card">
+      <h1>LUXFIN</h1>
+      <p class="sub">Sign in to your account or create a new one to continue.</p>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Sign In</div>
+        <div class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Register</div>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <input type="email" id="loginEmail" placeholder="Email address" required />
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="submit" class="primary">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="stack hidden">
+        <input type="text" id="regName" placeholder="Full name" required />
+        <input type="email" id="regEmail" placeholder="Email address" required />
+        <input type="password" id="regPassword" placeholder="Create password" required />
+        <input type="text" id="regRefCode" placeholder="Referral code (optional)" />
+        <button type="submit" class="primary">Create Account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP SCREEN -->
+  <main id="appSection" class="hidden">
+    <div class="nav-row" id="userNav">
+      <button class="nav-btn active" data-view="overview" onclick="switchView('overview')">Overview</button>
+      <button class="nav-btn" data-view="wallet" onclick="switchView('wallet')">Deposit & Withdraw</button>
+      <button class="nav-btn" data-view="activity" onclick="switchView('activity')">Videos & Referrals</button>
+    </div>
+
+    <!-- OVERVIEW & SIGNALS -->
+    <section id="view-overview">
+      <div class="stats-grid">
+        <div class="card">
+          <div class="label">Active Locked Deposit</div>
+          <div class="value accent" id="statLocked">$0.00</div>
+        </div>
+        <div class="card">
+          <div class="label">Available Profit Balance</div>
+          <div class="value" id="statProfit">$0.00</div>
+        </div>
+        <div class="card">
+          <div class="label">Daily Yield Rate</div>
+          <div class="value" id="statRate">4.40%</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Daily Signals (14:00 & 19:00)</h2>
+        <p class="sub">
+          Two 1-hour signal windows each day (14:00–15:00 and 19:00–20:00), distributing 22% every 5 days.
+          Signals unlock strictly after an active deposit of at least $300 is confirmed.
+        </p>
+
+        <div id="signalLockNotice" class="locked-banner hidden">
+          Signals are locked. Deposit at least $300 and wait for confirmation to enable signal claims.
+        </div>
+
+        <div class="signal-item">
+          <div>
+            <strong>Signal #1 — 14:00</strong>
+            <div class="label" id="sig1Label">1-hour claim window (14:00–15:00) · Half of daily yield</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="status-pill" id="sig1Status">Locked</span>
+            <button class="primary" id="sig1Btn" onclick="claimSignal(1)" disabled>Claim Signal</button>
+          </div>
+        </div>
+
+        <div class="signal-item">
+          <div>
+            <strong>Signal #2 — 19:00</strong>
+            <div class="label" id="sig2Label">1-hour claim window (19:00–20:00) · Half of daily yield</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="status-pill" id="sig2Status">Locked</span>
+            <button class="primary" id="sig2Btn" onclick="claimSignal(2)" disabled>Claim Signal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOSIT & WITHDRAW -->
+    <section id="view-wallet" class="hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2>Deposit Funds (Min. $300)</h2>
+          <p class="sub">
+            Deposit fee: 3%. Principal is locked for platform operations and cannot be withdrawn.
+            Send funds to one of the deposit addresses below, then submit the amount and transaction hash.
+          </p>
+
+          <div class="addr-box">
+            <div class="addr-top">
+              <strong>Litecoin (LTC)</strong>
+              <button type="button" class="copy-btn" onclick="copyText('LYDxtTKCRPSpEuprisUYPvTkVexWdvo12Z', 'LTC deposit address copied')">Copy</button>
+            </div>
+            <div class="addr-code">LYDxtTKCRPSpEuprisUYPvTkVexWdvo12Z</div>
+          </div>
+
+          <div class="addr-box">
+            <div class="addr-top">
+              <strong>Bitcoin (BTC)</strong>
+              <button type="button" class="copy-btn" onclick="copyText('1GFe8etwohxA3FA7bNQBjfKnWsoZ3NU8DJ', 'BTC deposit address copied')">Copy</button>
+            </div>
+            <div class="addr-code">1GFe8etwohxA3FA7bNQBjfKnWsoZ3NU8DJ</div>
+          </div>
+
+          <div class="addr-box">
+            <div class="addr-top">
+              <strong>Tron (TRX)</strong>
+              <button type="button" class="copy-btn" onclick="copyText('TWC6QDYL2y3HU9WUSNjjswWRMQXb8ixWx9', 'TRX deposit address copied')">Copy</button>
+            </div>
+            <div class="addr-code">TWC6QDYL2y3HU9WUSNjjswWRMQXb8ixWx9</div>
+          </div>
+
+          <form id="depositForm" class="stack">
+            <select id="depAsset" required>
+              <option value="LTC">Litecoin (LTC)</option>
+              <option value="BTC">Bitcoin (BTC)</option>
+              <option value="TRX">Tron (TRX)</option>
+            </select>
+            <input type="number" id="depAmount" min="300" step="any" placeholder="Amount in USD (min. $300)" required />
+            <input type="text" id="depHash" placeholder="Transaction hash (TXID)" required />
+            <button type="submit" class="primary">Submit Deposit</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Withdraw Profit</h2>
+          <p class="sub">
+            Withdrawal fee: 4%. Daily withdrawals are available strictly from earned profit balance.
+          </p>
+          <form id="withdrawForm" class="stack">
+            <input type="number" id="withAmount" min="1" step="any" placeholder="Withdrawal amount (USD)" required />
+            <input type="text" id="withAddress" placeholder="Destination wallet address" required />
+            <button type="submit" class="primary">Request Withdrawal</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS & REFERRALS -->
+    <section id="view-activity" class="hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2>Daily Videos (3 per day)</h2>
+          <p class="sub">Each completed video credits $0.70 to your profit balance.</p>
+          <div id="videoContainer" class="stack"></div>
+        </div>
+
+        <div class="card">
+          <h2>Personal Referral Code</h2>
+          <p class="sub">Each invited referral adds +3% to your daily yield rate.</p>
+          <div class="ref-box">
+            <input type="text" id="myRefCode" readonly />
+            <button type="button" onclick="copyRefCode()">Copy</button>
+          </div>
+          <div class="label" style="margin-top:14px;">
+            Referred users: <strong id="refCountDisplay" style="color:var(--text);">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANEL (#/adminpaneloto) -->
+    <section id="view-admin" class="hidden">
+      <div id="adminAuthCard" class="card" style="max-width:420px; margin:24px auto;">
+        <h2>Admin Access</h2>
+        <p class="sub">Enter administrator password to review and confirm requests.</p>
+        <form id="adminLoginForm" class="stack">
+          <input type="password" id="adminPassInput" placeholder="Admin password" required />
+          <button type="submit" class="primary">Unlock Panel</button>
+        </form>
+      </div>
+
+      <div id="adminBoardCard" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <h2 style="margin:0;">Deposit & Withdrawal Queue</h2>
+          <button type="button" onclick="exitAdminView()">Back to User View</button>
+        </div>
+        <div id="adminQueueList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const ADMIN_PASSWORD = "admin";
+    const STORAGE_KEY = "luxfin_clean_state_v1";
+
+    const defaultStore = {
+      users: [],
+      currentUserEmail: null,
+      requests: [],
+      adminUnlocked: false
+    };
+
+    let store = null;
+    try {
+      store = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultStore;
+    } catch (e) {
+      store = defaultStore;
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function copyText(text, toastMsg) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+      showToast(toastMsg);
+    }
+
+    function getCurrentUser() {
+      return store.users.find((u) => u.email === store.currentUserEmail) || null;
+    }
+
+    function setAuthMode(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+      const usedRef = document.getElementById("regRefCode").value.trim().toUpperCase();
+
+      if (store.users.some((u) => u.email === email)) {
+        showToast("An account with this email already exists.");
+        return;
+      }
+
+      if (usedRef) {
+        const inviter = store.users.find((u) => u.refCode === usedRef);
+        if (inviter) {
+          inviter.referrals += 1;
+        }
+      }
+
+      const newUser = {
+        name,
+        email,
+        password,
+        refCode: "LF" + Math.random().toString(36).substring(2, 7).toUpperCase(),
+        referrals: 0,
+        lockedDeposit: 0,
+        profitBalance: 0,
+        videosDone: [false, false, false],
+        claimedSignals: { 1: false, 2: false }
+      };
+
+      store.users.push(newUser);
+      store.currentUserEmail = email;
+      persist();
+      e.target.reset();
+      syncScreen();
+      showToast("Account created.");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const user = store.users.find((u) => u.email === email && u.password === password);
+
+      if (!user) {
+        showToast("Invalid email or password.");
+        return;
+      }
+
+      store.currentUserEmail = user.email;
+      persist();
+      e.target.reset();
+      syncScreen();
+    });
+
+    function logout() {
+      store.currentUserEmail = null;
+      store.adminUnlocked = false;
+      persist();
+      syncScreen();
+    }
+
+    function goHome() {
+      if (isAdminPath()) {
+        window.location.hash = "";
+      }
+      if (getCurrentUser()) {
+        switchView("overview");
+      }
+    }
+
+    function exitAdminView() {
+      window.location.hash = "";
+      syncScreen();
+    }
+
+    function switchView(viewName) {
+      ["overview", "wallet", "activity", "admin"].forEach((name) => {
+        document.getElementById("view-" + name).classList.toggle("hidden", name !== viewName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      document.getElementById("userNav").classList.toggle("hidden", viewName === "admin");
+      if (viewName === "admin") {
+        renderAdmin();
+      }
+    }
+
+    function isAdminPath() {
+      return window.location.pathname.endsWith("/adminpaneloto") || window.location.hash.includes("adminpaneloto");
+    }
+
+    function syncScreen() {
+      const user = getCurrentUser();
+      const adminRoute = isAdminPath();
+      const pill = document.getElementById("userEmailPill");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (user) {
+        pill.textContent = user.email;
+        pill.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+      } else {
+        pill.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+
+      if (adminRoute) {
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("appSection").classList.remove("hidden");
+        switchView("admin");
+        return;
+      }
+
+      if (!user) {
+        document.getElementById("authSection").classList.remove("hidden");
+        document.getElementById("appSection").classList.add("hidden");
+      } else {
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("appSection").classList.remove("hidden");
+        switchView("overview");
+        renderUser();
+      }
+    }
+
+    function isSignalWindowOpen(signalNum) {
+      const hour = new Date().getHours();
+      if (signalNum === 1) return hour === 14;
+      if (signalNum === 2) return hour === 19;
+      return false;
+    }
+
+    function getDailyYieldPct(user) {
+      return 4.4 + user.referrals * 3;
+    }
+
+    function claimSignal(signalNum) {
+      const user = getCurrentUser();
+      if (!user) return;
+      if (user.lockedDeposit < 300) {
+        showToast("Deposit of at least $300 is required to unlock signals.");
+        return;
+      }
+      if (!isSignalWindowOpen(signalNum) || user.claimedSignals[signalNum]) return;
+
+      const halfDaily = getDailyYieldPct(user) / 2;
+      const payout = user.lockedDeposit * (halfDaily / 100);
+      user.profitBalance += payout;
+      user.claimedSignals[signalNum] = true;
+      persist();
+      renderUser();
+      showToast(`Signal #${signalNum} claimed (+$${payout.toFixed(2)}).`);
+    }
+
+    function watchVideo(idx) {
+      const user = getCurrentUser();
+      if (!user || user.videosDone[idx]) return;
+      user.videosDone[idx] = true;
+      user.profitBalance += 0.7;
+      persist();
+      renderUser();
+      showToast("Video completed (+$0.70).");
+    }
+
+    function copyRefCode() {
+      const user = getCurrentUser();
+      if (!user) return;
+      copyText(user.refCode, "Referral code copied.");
+    }
+
+    document.getElementById("depositForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const asset = document.getElementById("depAsset").value;
+      const amount = parseFloat(document.getElementById("depAmount").value);
+      const txHash = document.getElementById("depHash").value.trim();
+
+      if (isNaN(amount) || amount < 300) {
+        showToast("Minimum deposit is $300.");
+        return;
+      }
+
+      const netAmount = +(amount * 0.97).toFixed(2);
+      store.requests.unshift({
+        id: Date.now(),
+        userEmail: user.email,
+        type: "DEPOSIT",
+        asset,
+        amount,
+        netAmount,
+        detail: txHash,
+        status: "PENDING",
+        createdAt: new Date().toLocaleString()
+      });
+
+      persist();
+      e.target.reset();
+      showToast("Deposit submitted and pending confirmation.");
+    });
+
+    document.getElementById("withdrawForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const amount = parseFloat(document.getElementById("withAmount").value);
+      const address = document.getElementById("withAddress").value.trim();
+
+      if (isNaN(amount) || amount <= 0 || amount > user.profitBalance) {
+        showToast("Amount exceeds available profit balance.");
+        return;
+      }
+
+      user.profitBalance -= amount;
+      const netAmount = +(amount * 0.96).toFixed(2);
+
+      store.requests.unshift({
+        id: Date.now(),
+        userEmail: user.email,
+        type: "WITHDRAW",
+        asset: "USD",
+        amount,
+        netAmount,
+        detail: address,
+        status: "PENDING",
+        createdAt: new Date().toLocaleString()
+      });
+
+      persist();
+      renderUser();
+      e.target.reset();
+      showToast("Withdrawal request submitted and pending confirmation.");
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass !== ADMIN_PASSWORD) {
+        showToast("Invalid admin password.");
+        return;
+      }
+      store.adminUnlocked = true;
+      persist();
+      renderAdmin();
+    });
+
+    function reviewRequest(reqId, decision) {
+      const req = store.requests.find((r) => r.id === reqId);
+      if (!req || req.status !== "PENDING") return;
+
+      const targetUser = store.users.find((u) => u.email === req.userEmail);
+      req.status = decision;
+
+      if (decision === "APPROVED" && req.type === "DEPOSIT" && targetUser) {
+        targetUser.lockedDeposit += req.netAmount;
+      }
+
+      if (decision === "REJECTED" && req.type === "WITHDRAW" && targetUser) {
+        targetUser.profitBalance += req.amount;
+      }
+
+      persist();
+      renderAdmin();
+      showToast(`Request ${decision.toLowerCase()}.`);
+    }
+
+    function renderAdmin() {
+      const authCard = document.getElementById("adminAuthCard");
+      const boardCard = document.getElementById("adminBoardCard");
+
+      if (!store.adminUnlocked) {
+        authCard.classList.remove("hidden");
+        boardCard.classList.add("hidden");
+        return;
+      }
+
+      authCard.classList.add("hidden");
+      boardCard.classList.remove("hidden");
+
+      const listEl = document.getElementById("adminQueueList");
+      if (!store.requests.length) {
+        listEl.innerHTML = `<p class="sub" style="margin:0;">No deposit or withdrawal requests yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = store.requests
+        .map(
+          (r) => `
+          <div class="req-card">
+            <div>
+              <strong>${r.type}</strong> · $${r.amount.toFixed(2)} ${r.asset ? `(${r.asset})` : ""} (Net: $${r.netAmount.toFixed(2)})
+              <div class="label">User: ${r.userEmail} · Status: <strong>${r.status}</strong></div>
+              <div class="mono">${r.type === "DEPOSIT" ? "Hash" : "Address"}: ${r.detail}</div>
+              <div class="label">${r.createdAt}</div>
+            </div>
+            ${
+              r.status === "PENDING"
+                ? `<div style="display:flex; gap:8px;">
+                    <button class="primary" onclick="reviewRequest(${r.id}, 'APPROVED')">Approve</button>
+                    <button onclick="reviewRequest(${r.id}, 'REJECTED')">Reject</button>
+                  </div>`
+                : ""
+            }
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderUser() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const hasActiveDeposit = user.lockedDeposit >= 300;
+      const dailyPct = getDailyYieldPct(user);
+      const halfDailyPct = dailyPct / 2;
+
+      document.getElementById("statLocked").textContent = "$" + user.lockedDeposit.toFixed(2);
+      document.getElementById("statProfit").textContent = "$" + user.profitBalance.toFixed(2);
+      document.getElementById("statRate").textContent = dailyPct.toFixed(2) + "%";
+      document.getElementById("myRefCode").value = user.refCode;
+      document.getElementById("refCountDisplay").textContent = user.referrals;
+
+      document.getElementById("signalLockNotice").classList.toggle("hidden", hasActiveDeposit);
+
+      [1, 2].forEach((num) => {
+        const windowOpen = isSignalWindowOpen(num);
+        const alreadyClaimed = !!user.claimedSignals[num];
+        const canClaim = hasActiveDeposit && windowOpen && !alreadyClaimed;
+
+        const statusEl = document.getElementById(`sig${num}Status`);
+        const btnEl = document.getElementById(`sig${num}Btn`);
+        const labelEl = document.getElementById(`sig${num}Label`);
+        const timeRange = num === 1 ? "14:00–15:00" : "19:00–20:00";
+
+        labelEl.textContent = `1-hour claim window (${timeRange}) · +${halfDailyPct.toFixed(2)}% yield`;
+
+        if (!hasActiveDeposit) {
+          statusEl.textContent = "Locked";
+          statusEl.className = "status-pill";
+        } else if (alreadyClaimed) {
+          statusEl.textContent = "Claimed";
+          statusEl.className = "status-pill";
+        } else if (windowOpen) {
+          statusEl.textContent = "Open";
+          statusEl.className = "status-pill active";
+        } else {
+          statusEl.textContent = "Closed";
+          statusEl.className = "status-pill";
+        }
+
+        btnEl.disabled = !canClaim;
+      });
+
+      const vidEl = document.getElementById("videoContainer");
+      vidEl.innerHTML = [0, 1, 2]
+        .map(
+          (i) => `
+          <div class="signal-item" style="margin:0;">
+            <div>
+              <strong>Video #${i + 1}</strong>
+              <div class="label">Reward: +$0.70</div>
+            </div>
+            <button class="primary" onclick="watchVideo(${i})" ${user.videosDone[i] ? "disabled" : ""}>
+              ${user.videosDone[i] ? "Completed" : "Watch (+$0.70)"}
+            </button>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.addEventListener("hashchange", syncScreen);
+    window.addEventListener("popstate", syncScreen);
+
+    window.onload = function () {
+      syncScreen();
+    };
+  </script>
+</body>
+</html>
